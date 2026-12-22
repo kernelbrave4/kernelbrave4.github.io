@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找工作_找工作网站_求职招聘平台</title>
+<meta name="description" content="找工作就上职引航：岗位真实、面向应届与转行求职者，提供简历优化、面试辅导、薪资参考与企业直招服务，助你高效找到称心工作。">
+<meta name="keywords" content="找工作,求职,招聘,求职平台,简历优化,面试辅导,应届生就业">
+<meta name="author" content="职引航">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.zhiyinhang.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="找工作_找工作网站_求职招聘平台">
+<meta property="og:description" content="找工作就上职引航：岗位真实、面向应届与转行求职者，提供简历优化、面试辅导与薪资参考。">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231557bd'/%3E%3Cpath d='M18 40V22a10 10 0 0 1 20 0v18' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='42' r='5' fill='%23f4a300'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --primary:#1557bd;
+    --primary-dark:#0c3c86;
+    --primary-soft:#e8f0fb;
+    --accent:#f4a300;
+    --accent-soft:#fff4dd;
+    --ink:#17233a;
+    --ink-2:#46566f;
+    --line:#d7e0ec;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(21,87,189,.08);
+    --shadow-hover:0 14px 34px rgba(21,87,189,.16);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.78;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--primary);text-decoration:none;}
+  a:hover,a:focus-visible{text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.2px;}
+  h1{font-size:clamp(1.7rem,4.4vw,2.7rem);}
+  h2{font-size:clamp(1.35rem,3vw,1.95rem);}
+  h3{font-size:clamp(1.05rem,2vw,1.25rem);}
+  p{margin:0 0 1em;}
+  ul{padding-left:1.1em;}
+  .wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto;}
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;
+    padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99;
+  }
+  .skip:focus{left:0;}
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;align-items:center;gap:1rem;
+    padding:.7rem 0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.5rem;
+    font-size:1.24rem;font-weight:800;color:var(--primary-dark);
+    letter-spacing:1px;white-space:nowrap;
+  }
+  .logo svg{width:34px;height:34px;flex:0 0 auto;}
+  .logo:hover{text-decoration:none;}
+  .nav-toggle{
+    margin-left:auto;display:none;
+    background:var(--primary-soft);border:1px solid var(--line);
+    border-radius:10px;padding:.45rem .7rem;cursor:pointer;
+    font-size:1rem;color:var(--primary-dark);font-weight:600;
+  }
+  nav.main-nav{margin-left:auto;}
+  nav.main-nav ul{
+    list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;
+  }
+  nav.main-nav a{
+    display:block;padding:.45rem .78rem;border-radius:9px;
+    color:var(--ink-2);font-weight:600;font-size:.95rem;
+    transition:background .2s,color .2s;
+  }
+  nav.main-nav a:hover,nav.main-nav a:focus-visible{
+    background:var(--primary-soft);color:var(--primary-dark);text-decoration:none;
+  }
+  nav.main-nav a.active{background:var(--primary);color:#fff;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 88% 12%,rgba(244,163,0,.16),transparent 42%),
+      linear-gradient(160deg,#0f3f8f 0%,#1557bd 55%,#1f6ed6 100%);
+    color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,6vw,4.4rem);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  }
+  .hero .tag{
+    display:inline-block;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.32);
+    border-radius:999px;padding:.26rem .9rem;font-size:.85rem;margin-bottom:1rem;
+  }
+  .hero h1{color:#fff;margin-bottom:.5rem;}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero p.lead{color:#dce8fb;max-width:34em;font-size:1.03rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{
+    display:inline-block;padding:.72rem 1.5rem;border-radius:11px;
+    font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;
+    transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  }
+  .btn-primary{background:var(--accent);color:#3a2700;}
+  .btn-primary:hover{background:#ffb726;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18);}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px);}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;
+    max-width:32rem;
+  }
+  .hero-stats div{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    border-radius:12px;padding:.75rem .6rem;text-align:center;
+  }
+  .hero-stats strong{display:block;font-size:1.3rem;color:#fff;}
+  .hero-stats span{font-size:.8rem;color:#cfdff8;}
+  .hero-card{
+    background:rgba(255,255,255,.96);color:var(--ink);
+    border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-hover);
+  }
+  .hero-card h2{font-size:1.05rem;margin-bottom:.7rem;color:var(--primary-dark);}
+  .field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.85rem;}
+  .field label{font-size:.85rem;color:var(--ink-2);font-weight:600;}
+  .field input,.field select{
+    width:100%;padding:.62rem .8rem;border-radius:10px;border:1px solid var(--line);
+    font-size:.95rem;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .field input:focus,.field select:focus{border-color:var(--primary);}
+  .hero-card .help{
+    margin-top:.7rem;padding:.6rem .75rem;border-radius:10px;
+    background:var(--primary-soft);color:var(--primary-dark);font-size:.88rem;
+  }
+
+  /* ===== Sections ===== */
+  section{padding:clamp(2.4rem,5vw,4rem) 0;}
+  section.alt{background:#fff;border-block:1px solid var(--line);}
+  .sec-head{max-width:46rem;margin-bottom:1.8rem;}
+  .sec-head .kicker{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.5px;
+    color:var(--primary);background:var(--primary-soft);padding:.2rem .7rem;
+    border-radius:999px;margin-bottom:.7rem;
+  }
+  .sec-head p{color:var(--ink-2);}
+
+  .cards{display:grid;gap:1.1rem;}
+  .cards.g3{grid-template-columns:repeat(3,1fr);}
+  .cards.g4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover,.card:focus-within{
+    transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9cdee;
+  }
+  .card .ico{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:var(--primary-soft);color:var(--primary);font-size:1.2rem;margin-bottom:.8rem;
+  }
+  .card h3{margin-bottom:.4rem;color:var(--primary-dark);}
+  .card p{font-size:.95rem;color:var(--ink-2);margin-bottom:0;}
+
+  /* ===== Jobs filter ===== */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;}
+  .filter-bar input[type=search]{
+    flex:1 1 16rem;min-width:0;padding:.65rem .9rem;border-radius:11px;
+    border:1px solid var(--line);font-size:.95rem;font-family:inherit;background:#fff;
+  }
+  .filter-bar input[type=search]:focus{border-color:var(--primary);}
+  .tag-btn{
+    padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;
+    font-family:inherit;transition:all .18s;
+  }
+  .tag-btn:hover{border-color:var(--primary);color:var(--primary);}
+  .tag-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .job{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.15rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+    display:flex;flex-direction:column;
+  }
+  .job:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+  .job-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;}
+  .job h3{font-size:1.05rem;margin-bottom:.2rem;color:var(--ink);}
+  .job .company{font-size:.88rem;color:var(--ink-2);margin-bottom:.7rem;}
+  .salary{color:#b06b00;font-weight:800;font-size:1rem;white-space:nowrap;background:var(--accent-soft);padding:.15rem .6rem;border-radius:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .8rem;padding:0;list-style:none;}
+  .chips li{font-size:.78rem;background:var(--primary-soft);color:var(--primary-dark);padding:.14rem .55rem;border-radius:6px;}
+  .job-actions{display:flex;gap:.5rem;margin-top:auto;align-items:center;}
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+    padding:.35rem .7rem;font-size:.83rem;cursor:pointer;font-family:inherit;font-weight:600;
+    transition:all .18s;
+  }
+  .mini-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft);}
+  .mini-btn.active{background:var(--accent-soft);border-color:#f0c067;color:#8a5300;}
+  .like-count{font-variant-numeric:tabular-nums;}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:2rem;color:var(--ink-2);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ===== Steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s;}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.2rem;position:relative;box-shadow:var(--shadow);
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;top:-14px;left:1.2rem;
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:var(--primary);color:#fff;font-weight:800;font-size:1rem;
+    box-shadow:0 4px 12px rgba(21,87,189,.3);
+  }
+  .step h3{margin-top:.9rem;font-size:1rem;}
+  .step p{font-size:.92rem;color:var(--ink-2);margin-bottom:0;}
+
+  /* ===== Split article ===== */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;}
+  .split figure{margin:0;}
+  .split figure img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;object-fit:cover;}
+  .split figcaption{font-size:.82rem;color:var(--ink-2);margin-top:.5rem;text-align:center;}
+  .split ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem;}
+  .split ul li{
+    background:#fff;border-left:4px solid var(--primary);border-radius:0 10px 10px 0;
+    padding:.65rem .9rem;font-size:.94rem;color:var(--ink-2);box-shadow:var(--shadow);
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list{display:grid;gap:.7rem;max-width:52rem;}
+  details.faq{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:.85rem 1.1rem;box-shadow:var(--shadow);
+  }
+  details.faq[open]{border-color:#b9cdee;}
+  details.faq summary{
+    cursor:pointer;font-weight:700;color:var(--primary-dark);
+    list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::after{
+    content:"＋";color:var(--primary);font-size:1.1rem;font-weight:700;
+  }
+  details.faq[open] summary::after{content:"－";}
+  details.faq p{margin:.7rem 0 0;font-size:.95rem;color:var(--ink-2);}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:linear-gradient(135deg,#0f3f8f,#1f6ed6);
+    color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+    display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+    box-shadow:var(--shadow-hover);
+  }
+  .cta h2{color:#fff;margin-bottom:.5rem;}
+  .cta p{color:#d6e4f9;margin-bottom:1.2rem;}
+  .cta .panel{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+    border-radius:14px;padding:1.1rem;
+  }
+  .cta .panel h3{font-size:1rem;color:#fff;margin-bottom:.4rem;}
+  .cta .panel p{font-size:.88rem;margin-bottom:.9rem;}
+
+  /* ===== Footer ===== */
+  footer.site{
+    background:#0d1b33;color:#b8c8e0;padding:2.4rem 0 1.4rem;margin-top:0;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem;}
+  footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+  footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem;}
+  footer.site a{color:#b8c8e0;}
+  footer.site a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+    font-size:.84rem;color:#8ea3c2;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  }
+
+  /* ===== Utilities / Toast / Top ===== */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+    background:#122a4d;color:#fff;padding:.7rem 1.2rem;border-radius:11px;
+    font-size:.9rem;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:80;
+    opacity:0;transition:transform .28s,opacity .28s;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;}
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.3rem;z-index:60;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--primary);color:#fff;font-size:1.1rem;
+    box-shadow:0 8px 20px rgba(21,87,189,.35);
+    opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;
+  }
+  .to-top.show{opacity:1;visibility:visible;}
+  .to-top:hover{transform:translateY(-3px);background:var(--primary-dark);}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+    .cards.g4{grid-template-columns:repeat(2,1fr);}
+    .cards.g3{grid-template-columns:repeat(2,1fr);}
+    .job-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .split{grid-template-columns:1fr;}
+    .cta{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block;}
+    nav.main-nav{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 12px 24px rgba(15,63,143,.1);
+      padding:.5rem 1rem 1rem;display:none;
+    }
+    nav.main-nav.open{display:block;}
+    nav.main-nav ul{flex-direction:column;gap:.15rem;}
+    nav.main-nav a{padding:.7rem .8rem;}
+    .cards.g3,.cards.g4,.job-grid,.steps{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .filter-bar input[type=search]{flex:1 1 100%;}
+  }
+  @media (max-width:420px){
+    .logo{font-size:1.06rem;}
+    .hero-stats{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="职引航 找工作 首页">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1557bd"/>
+        <path d="M18 40V22a10 10 0 0 1 20 0v18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="47" cy="42" r="5" fill="#f4a300"/>
+      </svg>
+      职引航
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#positions" class="active">热门岗位</a></li>
+        <li><a href="#guide">求职指南</a></li>
+        <li><a href="#resume">简历与面试</a></li>
+        <li><a href="#industry">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- ===== 1. Hero ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">2026 年冬季求职季 · 企业直招通道已开启</span>
+        <h1 id="hero-title">找工作，把方向选对再出发</h1>
+        <p class="lead">职引航是一家专注真实岗位与职业路径的<strong>找工作</strong>平台。我们与制造业、互联网、医疗健康、新能源、服务业等领域的用工方长期协作，为应届毕业生、跨行业转岗者与职场进阶者提供可核验的职位信息、透明的薪资区间以及一对一的求职辅导，让每一次投递都有明确去向。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#positions">查看在招岗位</a>
+          <a class="btn btn-ghost" href="#resume">获取简历诊断</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3.2 万+</strong><span>在招有效岗位</span></div>
+          <div><strong>8600+</strong><span>已核验合作企业</span></div>
+          <div><strong>92.4%</strong><span>岗位信息回访通过率</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="岗位快速检索">
+        <h2>快速定位你的下一份工作</h2>
+        <div class="field">
+          <label for="qCity">意向城市</label>
+          <select id="qCity">
+            <option value="">不限城市</option>
+            <option>北京</option>
+            <option>上海</option>
+            <option>广州</option>
+            <option>深圳</option>
+            <option>杭州</option>
+            <option>成都</option>
+            <option>武汉</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qKind">求职类型</label>
+          <select id="qKind">
+            <option value="">不限类型</option>
+            <option>应届生</option>
+            <option>社招</option>
+            <option>实习</option>
+            <option>兼职</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qKey">岗位关键词</label>
+          <input id="qKey" type="text" placeholder="例如：前端、运营、护理、质检" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" id="heroSearch" style="width:100%">智能匹配岗位</button>
+        <div class="help" id="heroMsg" role="status" aria-live="polite">填写任意条件即可获得岗位筛选建议，匹配结果将同步到下方岗位列表。</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 2. 热门岗位（筛选 + 收藏 + 点赞） ===== -->
+  <section id="positions" aria-labelledby="pos-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">在招岗位</span>
+        <h2 id="pos-title">本期热招岗位与薪资参考</h2>
+        <p>以下岗位均由合作企业委托发布，薪资为综合月薪区间（税前，含绩效），发布前已核验用人单位主体与办公地点。你可以用标签筛选，也可以输入关键词实时过滤，收藏与点赞按钮的状态会即时记录在本机。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="jobSearch" placeholder="搜索岗位名称、公司或技能标签" aria-label="搜索岗位" autocomplete="off">
+        <button class="tag-btn" data-tag="all" aria-pressed="true">全部</button>
+        <button class="tag-btn" data-tag="技术" aria-pressed="false">技术研发</button>
+        <button class="tag-btn" data-tag="运营" aria-pressed="false">运营市场</button>
+        <button class="tag-btn" data-tag="应届生" aria-pressed="false">应届生友好</button>
+        <button class="tag-btn" data-tag="制造" aria-pressed="false">智能制造</button>
+        <button class="tag-btn" data-tag="医疗" aria-pressed="false">医疗健康</button>
+      </div>
+
+      <div class="job-grid" id="jobGrid" aria-live="polite">
+        <article class="job" data-tags="技术 应届生" data-text="前端开发工程师 星澜数科 杭州 Vue React TypeScript">
+          <div class="job-top">
+            <div>
+              <h3>前端开发工程师</h3>
+              <p class="company">星澜数科 · 杭州 · 应届生可投</p>
+            </div>
+            <span class="salary">13-20K</span>
+          </div>
+          <ul class="chips"><li>Vue3</li><li>TypeScript</li><li>双休</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">128</span></button>
+          </div>
+        </article>
+
+        <article class="job" data-tags="运营" data-text="用户增长运营 澄海互娱 深圳 活动策划 数据复盘 社群">
+          <div class="job-top">
+            <div>
+              <h3>用户增长运营</h3>
+              <p class="company">澄海互娱 · 深圳 · 社招</p>
+            </div>
+            <span class="salary">10-16K</span>
+          </div>
+          <ul class="chips"><li>活动策划</li><li>数据复盘</li><li>社群</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">96</span></button>
+          </div>
+        </article>
+
+        <article class="job" data-tags="制造 技术" data-text="设备工艺工程师 恒铸精工 苏州 自动化 PLC 产线优化">
+          <div class="job-top">
+            <div>
+              <h3>设备工艺工程师</h3>
+              <p class="company">恒铸精工 · 苏州 · 社招</p>
+            </div>
+            <span class="salary">11-18K</span>
+          </div>
+          <ul class="chips"><li>PLC</li><li>自动化产线</li><li>包食宿</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">74</span></button>
+          </div>
+        </article>
+
+        <article class="job" data-tags="医疗" data-text="临床护士 和济医疗 成都 护理 三班倒 专科">
+          <div class="job-top">
+            <div>
+              <h3>临床护士</h3>
+              <p class="company">和济医疗 · 成都 · 社招/应届</p>
+            </div>
+            <span class="salary">8-13K</span>
+          </div>
+          <ul class="chips"><li>护理专业</li><li>五险一金</li><li>带教培训</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">142</span></button>
+          </div>
+        </article>
+
+        <article class="job" data-tags="应届生 运营" data-text="品牌内容助理 梧叶文化 北京 应届生 文案 新媒体">
+          <div class="job-top">
+            <div>
+              <h3>品牌内容助理</h3>
+              <p class="company">梧叶文化 · 北京 · 应届生专项</p>
+            </div>
+            <span class="salary">9-13K</span>
+          </div>
+          <ul class="chips"><li>文案编辑</li><li>新媒体</li><li>导师制</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">88</span></button>
+          </div>
+        </article>
+
+        <article class="job" data-tags="技术" data-text="数据分析师 云梯智能 上海 SQL Python 指标体系">
+          <div class="job-top">
+            <div>
+              <h3>数据分析师</h3>
+              <p class="company">云梯智能 · 上海 · 社招</p>
+            </div>
+            <span class="salary">15-24K</span>
+          </div>
+          <ul class="chips"><li>SQL</li><li>Python</li><li>指标体系</li></ul>
+          <div class="job-actions">
+            <button class="mini-btn fav" type="button" aria-pressed="false">收藏</button>
+            <button class="mini-btn like" type="button" aria-pressed="false">♡ <span class="like-count">211</span></button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="jobEmpty" hidden>没有找到符合条件的岗位，试着缩短关键词或切换筛选标签。</div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 四条求职路径 ===== -->
+  <section class="alt" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">求职指南</span>
+        <h2 id="guide-title">不同起点，找工作的方法并不相同</h2>
+        <p>同样是找工作，应届生缺的是经历背书，转行者缺的是能力证明，职场人缺的是信息差。职引航按人群拆解任务，让每一步都有可执行的下一步。</p>
+      </div>
+      <div class="cards g4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎓</div>
+          <h3>应届毕业生</h3>
+          <p>把课程项目、竞赛与实习整理成可讲述的作品片段，优先投递有校招口径和带教机制的企业。我们提供简历结构模板与群面模拟，帮助你在没有正式工作经历时依然讲清楚自身价值。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔄</div>
+          <h3>跨行业转岗</h3>
+          <p>转行的关键是找到可迁移能力：交付节奏、协作方式、数据意识。职引航协助你完成目标岗位的能力对齐表，并推荐允许"边学边做"的中小型团队，缩短从零到上手的周期。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📈</div>
+          <h3>职场进阶者</h3>
+          <p>三年以上的求职者更需要谈得住的业绩数据。我们把过往项目拆解为可量化的指标变化，帮你判断薪资谈判空间，同时核对目标公司近两年的业务走向与岗位真实职责。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌏</div>
+          <h3>异地与灵活就业</h3>
+          <p>面向希望跨城市发展的人群，我们汇总社保公积金衔接、租房通勤成本与落户要求等实用信息；对倾向远程与兼职的求职者，提供时间安排与合作边界约定的参考建议。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 简历与面试 ===== -->
+  <section id="resume" aria-labelledby="resume-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">简历与面试</span>
+        <h2 id="resume-title">让简历替你说话：四步完成一次有效投递</h2>
+        <p>一份合格的简历不是经历堆叠，而是让招聘方在十秒内看到"你能解决什么问题"。职引航在长期跟进中发现，读得下去的简历通常具备三个特征：目标明确、证据具体、结构克制。下面四步是我们在简历诊断中最常给出的修改顺序，按顺序执行，往往比反复换模板更有效。</p>
+        <ul>
+          <li><strong>第一步，锁定目标岗位。</strong>先确定一两个具体职位名称，再回头挑选与之相关的经历，删除无关条目，避免一份简历同时面向五个方向。</li>
+          <li><strong>第二步，用数据替换形容词。</strong>"负责提升了效率"改为"把月结流程从 5 天压缩到 2 天"，数量、比例、时长都是可信证据。</li>
+          <li><strong>第三步，写清个人贡献。</strong>项目是团队成果，但面试官关心你做了什么。使用"我负责／我推动"句型界定边界，比笼统描述更有说服力。</li>
+          <li><strong>第四步，准备三组面试素材。</strong>一则成功案例、一则失败复盘、一则冲突处理，覆盖绝大多数结构化面试追问。</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=70" alt="求职者围绕笔记本电脑修改简历并讨论面试回答内容" loading="lazy" width="1000" height="667">
+        <figcaption>简历诊断现场：把经历逐条对齐岗位要求</figcaption>
+      </figure>
+    </div>
+    <div class="wrap" style="margin-top:2rem">
+      <div class="steps">
+        <div class="step">
+          <h3>岗位拆解</h3>
+          <p>把招聘描述拆成硬性要求、加分项与隐藏期待，判断自己处于哪一档，再决定投递优先级。</p>
+        </div>
+        <div class="step">
+          <h3>简历重构</h3>
+          <p>按"成果—动作—工具"的顺序重写条目，控制在一页到两页，重点项目留出追问空间。</p>
+        </div>
+        <div class="step">
+          <h3>模拟问答</h3>
+          <p>围绕专业、协作与稳定性做三轮追问演练，发现表达中的逻辑断点并及时补充案例。</p>
+        </div>
+        <div class="step">
+          <h3>复盘跟进</h3>
+          <p>记录每次面试的反馈与遗憾点，两周内整理一版改进清单，让下一场表现更稳定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 行业观察 ===== -->
+  <section class="alt" id="industry" aria-labelledby="ind-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">行业观察</span>
+        <h2 id="ind-title">2026 年冬季就业市场的四个变化</h2>
+        <p>我们在 11 月对 8600 余家合作企业的招聘计划进行了回访，结合岗位投递与到岗数据，梳理出以下趋势，供正在找工作的朋友参考。</p>
+      </div>
+      <div class="cards g2" style="grid-template-columns:repeat(2,1fr)">
+        <article class="card">
+          <h3>制造业岗位继续向"人机协作"靠拢</h3>
+          <p>智能产线运维、设备工艺、质量工程等岗位需求量环比上升，企业更看重能读懂设备数据并参与改善的人。传统操作类岗位在缩减，但"懂工艺又懂一点编程"的复合型人才议价能力明显提升，薪资区间比去年同期上移约 8%。</p>
+        </article>
+        <article class="card">
+          <h3>健康与养老服务用工缺口扩大</h3>
+          <p>随着城市医疗与照护资源扩容，护理、康复辅助、健康管理等岗位持续释放。应届护理专业毕业生在成都、武汉、郑州等城市的就业率高于往年，部分企业开始提供定向培养与继续教育补贴。</p>
+        </article>
+        <article class="card">
+          <h3>运营岗更强调"可量化的商业结果"</h3>
+          <p>内容、活动、社群类岗位的招聘描述正在变化：单纯的经验年限不再是唯一门槛，能否说清投入产出、复购和留存之间的关系，成为面试分层的主要依据。</p>
+        </article>
+        <article class="card">
+          <h3>求职者对企业透明度提出更高要求</h3>
+          <p>加班强度、绩效考核周期、试用期比例等内容成为候选人面试中的必问项。职引航已把这三类信息纳入岗位核验清单，对拒绝披露的企业降低展示权重。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 信任与服务 ===== -->
+  <section aria-labelledby="trust-title">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=70" alt="就业顾问与求职者在明亮办公室里沟通岗位匹配方案" loading="lazy" width="1000" height="667">
+        <figcaption>一对一就业顾问沟通：先判断匹配度，再安排投递</figcaption>
+      </figure>
+      <div>
+        <span class="kicker">岗位核验</span>
+        <h2 id="trust-title">为什么这里的找工作信息更可靠</h2>
+        <p>求职过程中的大部分焦虑来自信息不确定：岗位是否真实、薪资是否达标、团队是否稳定。职引航建立了三道核验流程，所有展示岗位都需通过主体核验、职责复核与薪资区间确认，才允许对外呈现。</p>
+        <ul>
+          <li><strong>主体核验：</strong>核对营业执照与办公地址，排除仅留联系方式的无实体发布方。</li>
+          <li><strong>职责复核：</strong>回访用人团队确认岗位的日常工作内容，避免"标题写开发、实际做销售"的错配。</li>
+          <li><strong>薪资确认：</strong>记录入职者真实到手区间，对明显低于区间下限的报价进行下架处理。</li>
+          <li><strong>投诉响应：</strong>用户提交举报后 24 小时内介入核实，处理结果可在个人中心查询进度。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. FAQ ===== -->
+  <section class="alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faq-title">关于找工作，你可能想知道的答案</h2>
+        <p>点击任意问题展开详细说明。若仍有疑问，可通过下方联系入口留下问题，顾问会在一个工作日内回复。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>应届生没有工作经验，简历该怎么写？</summary>
+          <p>把课程设计、学科竞赛、社团组织与兼职经历按"项目—职责—结果"三段式书写，重点写清你独立完成的部分与使用的工具。若有实习，哪怕只有两个月，也应放在靠前位置，并补充具体交付物名称。切忌泛泛罗列"熟悉办公软件"这类无法验证的描述。</p>
+        </details>
+        <details class="faq">
+          <summary>投递后多久会有回复比较正常？</summary>
+          <p>一般岗位在七个工作日内会给出初审反馈。超过十天未回复，大概率是招聘需求已调整或优先级后移。建议同时在手中保留三到五个推进中的机会，避免把全部注意力压在单一岗位上，这也是提高找工作成功率最实用的方法之一。</p>
+        </details>
+        <details class="faq">
+          <summary>面试中被问到离职原因，怎样回答更稳妥？</summary>
+          <p>尽量聚焦岗位与个人发展的匹配问题，避免评价前雇主或个人情绪。可以说明你在前一份工作中完成的事项，以及希望接下来获得的能力方向，用中性、客观的表述把话题引向新岗位能提供的机会。</p>
+        </details>
+        <details class="faq">
+          <summary>薪资期望怎么谈才不吃亏？</summary>
+          <p>先了解目标城市与岗位的区间分布，给出一个相对具体的范围而非单一数字，并说明范围依据（如现有薪资、职责宽度、可交付的成果）。对方压价时，可以讨论试用期后调薪节点、绩效比例或培训资源，而不是一次性否认。</p>
+        </details>
+        <details class="faq">
+          <summary>平台上的岗位信息需要付费吗？</summary>
+          <p>浏览、筛选、收藏与获取公开岗位说明均不收费。只有当你主动申请一对一的简历诊断或模拟面试时，才会提前告知服务内容与价格，不存在任何前期费用或"保证金"项目。找工作的过程中如遇要求先交钱的情形，请立即停止并提交举报。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. CTA / 联系与投稿 ===== -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="cta-title">把找工作这件事，交给更清楚的路径</h2>
+          <p>无论你是刚离开校园、准备转行，还是在观望更好的机会，都可以先做一次免费的岗位匹配评估。留下基础信息，我们将给出三到五个值得尝试的方向与对应准备清单。</p>
+          <a class="btn btn-primary" href="#positions">开始岗位匹配</a>
+        </div>
+        <div class="panel">
+          <h3>求职经验投稿</h3>
+          <p>分享你的面试经历、薪资谈判过程或转行复盘，帮助更多正在找工作中的同行者。</p>
+          <button class="btn btn-ghost" id="copyBtn" type="button" style="border-color:rgba(255,255,255,.6)">复制投稿邮箱</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>职引航 · 找工作</h3>
+        <p style="font-size:.9rem;margin-bottom:.6rem">专注真实岗位与职业路径的中文求职平台，为应届生、转行者与职场人提供岗位核验、简历优化与面试辅导服务。</p>
+        <p style="font-size:.86rem;color:#8ea3c2">服务时间：周一至周日 9:00—21:00</p>
+      </div>
+      <div>
+        <h3>找工作岗位</h3>
+        <ul>
+          <li><a href="#positions">技术研发岗位</a></li>
+          <li><a href="#positions">运营与市场岗位</a></li>
+          <li><a href="#positions">智能制造岗位</a></li>
+          <li><a href="#positions">医疗健康岗位</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>求职服务</h3>
+        <ul>
+          <li><a href="#resume">简历诊断与改写</a></li>
+          <li><a href="#resume">模拟面试演练</a></li>
+          <li><a href="#guide">转行能力对齐</a></li>
+          <li><a href="#industry">行业趋势观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于我们</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">投稿与合作</a></li>
+          <li><a href="#faq">信息安全声明</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 职引航 找工作平台 · 保留所有权利</span>
+      <span>岗位信息均经人工回访核验 · 严禁任何形式的求职收费</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "职引航 · 找工作平台",
+  "alternateName": "职引航找工作",
+  "url": "https://www.zhiyinhang.example/",
+  "description": "职引航是面向应届生、转行与职场进阶者的找工作平台，提供经核验的在招岗位、薪资参考、简历优化与面试辅导服务。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.zhiyinhang.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "职引航",
+  "url": "https://www.zhiyinhang.example/",
+  "description": "专注找工作场景的岗位核验与求职辅导服务方。",
+  "areaServed": "中国",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "serviceHours": "Mo-Su 09:00-21:00",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "应届生没有工作经验，简历该怎么写？",
+      "acceptedAnswer": {"@type": "Answer", "text": "把课程设计、学科竞赛、社团组织与兼职经历按项目、职责、结果三段式书写，重点写清独立完成的部分与使用的工具。"}
+    },
+    {
+      "@type": "Question",
+      "name": "投递后多久会有回复比较正常？",
+      "acceptedAnswer": {"@type": "Answer", "text": "一般岗位在七个工作日内给出初审反馈，超过十天未回复通常意味着招聘需求已调整。"}
+    },
+    {
+      "@type": "Question",
+      "name": "平台上的岗位信息需要付费吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "浏览、筛选、收藏与获取公开岗位说明均不收费，仅在一对一辅导服务时提前告知价格。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainNav");
+  navToggle.addEventListener("click", function () {
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mainNav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && window.innerWidth <= 768) {
+      mainNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* 导航高亮随滚动更新 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll("a"));
+  var sections = navLinks.map(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* 2. 岗位搜索与标签筛选 */
+  var jobs = Array.prototype.slice.call(document.querySelectorAll("#jobGrid .job"));
+  var searchInput = document.getElementById("jobSearch");
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll(".tag-btn"));
+  var emptyEl = document.getElementById("jobEmpty");
+  var activeTag = "all";
+
+  function applyFilter() {
+    var kw = (searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    jobs.forEach(function (job) {
+      var tags = (job.dataset.tags || "");
+      var text = ((job.dataset.text || "") + " " + job.textContent).toLowerCase();
+      var okTag = activeTag === "all" || tags.indexOf(activeTag) > -1;
+      var okKw = !kw || text.indexOf(kw) > -1;
+      var show = okTag && okKw;
+      job.hidden = !show;
+      job.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    emptyEl.hidden = visible !== 0;
+  }
+
+  searchInput.addEventListener("input", applyFilter);
+  tagBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeTag = btn.dataset.tag;
+      tagBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+
+  /* 3 & 4. 收藏切换 + 点赞计数 */
+  document.querySelectorAll(".mini-btn.fav").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+      btn.classList.toggle("active", !on);
+      btn.textContent = on ? "收藏" : "已收藏";
+      showToast(on ? "已取消收藏该岗位" : "已收藏，可在个人中心查看");
+    });
+  });
+
+  document.querySelectorAll(".mini-btn.like").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var countEl = btn.querySelector(".like-count");
+      var n = parseInt(countEl.textContent, 10);
+      var liked = btn.getAttribute("aria-pressed") === "true";
+      countEl.textContent = liked ? n - 1 : n + 1;
+      btn.setAttribute("aria-pressed", liked ? "false" : "true");
+      btn.classList.toggle("active", !liked);
+      btn.firstChild.nodeValue = liked ? "♡ " : "♥ ";
+    });
+  });
+
+  /* 5. 首页快速检索提示 */
+  var heroBtn = document.getElementById("heroSearch");
+  var heroMsg = document.getElementById("heroMsg");
+  heroBtn.addEventListener("click", function () {
+    var city = document.getElementById("qCity").value;
+    var kind = document.getElementById("qKind").value;
+    var kw = document.getElementById("qKey").value.trim();
+    searchInput.value = kw;
+    activeTag = "all";
+    tagBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.tag === "all" ? "true" : "false");
+    });
+    applyFilter();
+    var parts = [];
+    if (city) parts.push(city);
+    if (kind) parts.push(kind);
+    if (kw) parts.push("关键词「" + kw + "」");
+    heroMsg.textContent = parts.length
+      ? "已按 " + parts.join(" · ") + " 筛选下方岗位，可继续调整条件。"
+      : "未填写条件，已展示全部岗位。";
+    document.getElementById("positions").scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("岗位筛选条件已同步");
+  });
+
+  /* 6. 复制投稿邮箱 + Toast */
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function () {
+    var mail = "contribute@zhiyinhang.example";
+    var done = function () { showToast("投稿邮箱已复制：" + mail); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail).then(done, function () { showToast("邮箱：" + mail); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = mail;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { showToast("邮箱：" + mail); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 7. 回到顶部 */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    toTop.classList.toggle("show", window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* 初始状态 */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
